@@ -13,7 +13,7 @@ A GNOME Shell extension that adds a YouTube Music panel indicator with playback 
 
 ## Requirements
 
-- GNOME Shell 45, 46, or 47
+- GNOME Shell 45, 46, 47, 48, or 51
 - [youtube-music](https://github.com/th-ch/youtube-music) desktop app (free and open source)
 
 ## Installation

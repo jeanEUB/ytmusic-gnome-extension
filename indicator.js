@@ -159,10 +159,11 @@ class PopupCard extends PopupMenu.PopupBaseMenuItem {
 
         // Root container
         const box = new St.BoxLayout({
-            vertical: true,
             style_class: 'ytmusic-card',
             x_expand: true,
         });
+        // St.BoxLayout `vertical` is gone in newer GNOME; the layout manager works on 45–51
+        box.layout_manager.orientation = Clutter.Orientation.VERTICAL;
 
         // --- Top row: art + track info ---
         const topRow = new St.BoxLayout({
@@ -174,11 +175,11 @@ class PopupCard extends PopupMenu.PopupBaseMenuItem {
         topRow.add_child(this._art);
 
         const info = new St.BoxLayout({
-            vertical: true,
             x_expand: true,
             style_class: 'ytmusic-card-info',
             y_align: Clutter.ActorAlign.CENTER,
         });
+        info.layout_manager.orientation = Clutter.Orientation.VERTICAL;
 
         this._titleLabel = new St.Label({
             style_class: 'ytmusic-card-title',
