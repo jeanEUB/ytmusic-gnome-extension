@@ -13,7 +13,9 @@ export default class YTMusicExtension extends Extension {
         this._indicator = new YTMusicIndicator(this._settings);
 
         const position = this._settings.get_string('panel-position');
-        Main.panel.addToStatusArea(this.uuid, this._indicator, 0, position);
+        // Append on the left so Activities and Applications keep their order.
+        const index = position === 'left' ? -1 : 0;
+        Main.panel.addToStatusArea(this.uuid, this._indicator, index, position);
 
         this._watcher.onPlayerAdded = (_player) => {
             this._indicator.setPlayer(this._watcher.activePlayer);
